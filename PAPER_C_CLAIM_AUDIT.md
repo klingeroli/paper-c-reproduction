@@ -14,7 +14,6 @@ Evaluate the main token-distribution, cost-saving, and quality-comparison claims
 
 Using the published values, research agents account for approximately 83.75% of the total tokens, compared with the paper's reported 83.8%. The difference is consistent with rounding of the published token counts. This calculation verifies the arithmetic but does not independently verify the original transcript measurements.
 
-## 2. Cost Savings
 
 ## 2. Cost Savings
 
@@ -49,13 +48,45 @@ However, the all-Opus comparison is a **pricing counterfactual**: the tiered con
 
 ## 3. Quality Comparison
 
-**Paper's claim:** The tiered configuration achieves quality equivalence with the all-Opus configuration within a 3-point margin.
+**Paper's claim:** The tiered configuration (Opus for decision-making and Sonnet for research) achieves comparable report quality to the all-Opus configuration, with an estimated cost reduction of 27–40% (Paper C, Sections 6–7).
 
-**Verification approach:** Examine the reported quality differences, statistical analysis, and limitations in Sections 6–7.
+### Reported Results
 
-**Important limitation:** The original per-report scores, judging logs, and underlying experimental artifacts are required for independent verification.
+| Measurement | Initial comparison | Updated comparison |
+|---|---:|---:|
+| Mean quality difference (tiered − all-Opus) | +3.57 | +0.36 |
+| Mean integrity difference (out of 46) | +2.35 | +0.33 |
+| Topics where tiered performed better | 8 of 12 | 7 of 12 |
 
-**Status:** Not independently verified.
+The initial comparison used tiered reports generated on July 11, 2026, against all-Opus reports generated eight days earlier, on July 3, 2026.
+
+Because the reports were produced on different dates, the comparison could be influenced by differences in available information and run-to-run variation.
+
+The authors therefore generated a fresh all-Opus baseline and compared it against the tiered reports in a new judging session.
+
+The reported mean quality difference decreased from +3.57 to approximately +0.36 points out of 100.
+
+### Interpretation
+
+The initial apparent quality advantage largely disappeared after the baseline was updated.
+
+However, the reduction cannot be attributed entirely to the age of the baseline. The paper reports that the judging session itself contributed approximately 0.70 points to the change, while the remaining difference combines baseline age and regeneration variability.
+
+The paper also reports a 95% confidence interval of approximately [-2.16, +2.89] for the updated quality difference.
+
+Using two one-sided equivalence tests, the authors report equivalence within a 3-point margin, but not within a 2-point margin.
+
+Importantly, the paper acknowledges that the 3-point margin was chosen after examining the results. This makes the equivalence claim exploratory rather than a fully pre-specified test.
+
+### Limitations
+
+- The original per-report judging records and verification logs were not available for independent reproduction.
+- The study used one generation per topic per configuration, limiting its ability to measure run-to-run variability.
+- The judging process relied on a single model family.
+- The updated comparison used reports generated on the same day, but not at exactly the same time.
+- The equivalence margin was selected after inspecting the observed results.
+
+**Status:** The published quality results and methodological limitations have been reviewed. The statistical calculations and underlying judgments have not been independently reproduced.
 
 ## 4. Reproducibility Limitations
 
