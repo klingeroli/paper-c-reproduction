@@ -90,7 +90,45 @@ Importantly, the paper acknowledges that the 3-point margin was chosen after exa
 
 ## 4. Reproducibility Limitations
 
-The current reproduction is based on rounded token vectors published in the paper. A complete reproduction requires the original agent transcripts, the pricing script, and relevant experimental artifacts.
+### Work Completed
+
+The current reproduction independently recalculates the token distribution and estimated inference costs reported in Paper C using a Python script (`check_costs.py`).
+
+The calculations closely reproduce the published values, with small numerical differences consistent with rounding in the reported token counts.
+
+The paper's quality comparison has also been reviewed, including the impact of the stale baseline, judging-session variability, and the reported equivalence margin.
+
+However, this work represents a partial reproduction of published calculations, not an independent replication of the complete experimental pipeline.
+
+### Data and Artifacts Required
+
+A complete reproduction would require access to:
+
+1. **Original agent transcripts or usage records:** To independently extract input, output, cache-creation, and cache-read token counts.
+
+2. **Original pricing script:** `citation_fidelity/price_tiered.py`, to compare its token extraction, streaming deduplication, and pricing calculations against the independent Python implementation.
+
+3. **Original experimental reports:** The generated reports from both the tiered and all-Opus configurations, including topic identifiers and relevant execution settings.
+
+4. **Judging and verification artifacts:** Per-topic quality scores, citation-verification logs, and the scripts used to calculate quality differences and equivalence statistics.
+
+5. **Experimental configuration details:** Model versions, prompts, routing settings, run dates, and other settings needed to reproduce the comparisons consistently.
+
+### Current Limitations
+
+- Token calculations use rounded values taken from the published paper.
+- Original transcript-level usage has not been independently checked.
+- The all-Opus cost is calculated as a pricing counterfactual rather than from a separate measured token volume.
+- The quality comparison has been examined using the paper's reported statistics, but its underlying judgments have not been independently reproduced.
+- The available evidence does not establish how well the cost-quality findings generalize beyond the twelve-topic corpus.
+
+### Reproducibility Status
+
+**Partially reproduced:** Published token proportions and rate-card cost calculations.
+
+**Reviewed but not independently reproduced:** Quality comparisons and statistical equivalence findings.
+
+**Requires original experimental artifacts:** Transcript parsing, full token accounting, per-topic scoring, and end-to-end experimental validation.
 
 ## 5. Questions for Further Investigation
 
