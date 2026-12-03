@@ -10,7 +10,9 @@ Evaluate the main token-distribution, cost-saving, and quality-comparison claims
 
 **Verification approach:** Recalculate the proportions using the rounded token counts provided in Section 3.
 
-**Status:** Pending documentation of the recalculation.
+**Status:** Partially reproduced from the rounded token figures reported in Paper C, Section 3.
+
+Using the published values, research agents account for approximately 83.75% of the total tokens, compared with the paper's reported 83.8%. The difference is consistent with rounding of the published token counts. This calculation verifies the arithmetic but does not independently verify the original transcript measurements.
 
 ## 2. Cost Savings
 
