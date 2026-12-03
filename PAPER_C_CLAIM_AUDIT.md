@@ -16,13 +16,36 @@ Using the published values, research agents account for approximately 83.75% of 
 
 ## 2. Cost Savings
 
-**Paper's claim:** Using Sonnet for research agents and Opus for decision agents reduces the calculated cost by approximately 27–40%, depending on the pricing tier.
+## 2. Cost Savings
 
-**Verification approach:** Compare the published cost figures against the output of `check_costs.py`.
+**Paper's claim:** Routing research agents to Sonnet while retaining Opus for decision-making reduces the calculated cost by approximately 27–40%, depending on the pricing tier (Paper C, Section 5).
 
-**Important limitation:** These estimates represent a pricing counterfactual using the same measured token volumes, not independently measured costs from two configurations.
+**Verification approach:** Independently recalculate the published costs using `check_costs.py`, the rounded token counts from Section 3, and the pricing assumptions described in Section 4.
 
-**Status:** Pending documentation of the comparison.
+### Reproduced Results
+
+| Configuration | Paper C | Python Recalculation |
+|---|---:|---:|
+| All-Opus counterfactual | $201.67 | $201.68 |
+| Tiered — Sonnet standard pricing | $148.10 | $148.08 |
+| Tiered — Sonnet introductory pricing | $121.32 | $121.29 |
+
+The Python calculations produce approximate savings of 26.6% using standard Sonnet pricing and 39.9% using introductory pricing, consistent with the paper's reported 27–40% range.
+
+### Interpretation
+
+The research stage accounts for the majority of token usage, making it a potential target for cost optimization. Assigning a lower-priced model to research tasks while keeping a stronger model for decision-making reduces estimated costs under the paper's pricing assumptions.
+
+However, the all-Opus comparison is a **pricing counterfactual**: the tiered configuration's measured token volumes are priced using Opus rates. It does not independently measure the token consumption or actual bill of a separate all-Opus execution.
+
+### Limitations
+
+- The reproduction uses rounded token counts published in the PDF rather than raw agent transcripts.
+- Small discrepancies between the Python results and published costs are consistent with rounding.
+- The calculation validates the rate-card arithmetic but does not independently establish the measured token totals.
+- Full verification requires the original usage records and the pricing script (`citation_fidelity/price_tiered.py`).
+
+**Status:** Cost calculations partially reproduced. The arithmetic agrees closely with the published results, but the original token measurements remain unverified.
 
 ## 3. Quality Comparison
 
