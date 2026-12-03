@@ -112,28 +112,62 @@ A complete reproduction would require access to:
 
 4. **Judging and verification artifacts:** Per-topic quality scores, citation-verification logs, and the scripts used to calculate quality differences and equivalence statistics.
 
-5. **Experimental configuration details:** Model versions, prompts, routing settings, run dates, and other settings needed to reproduce the comparisons consistently.
+## 5. Questions for Further Investigation and Recommended Next Steps
 
-### Current Limitations
+The partial reproduction confirms that the published token proportions and cost estimates can be closely reconstructed from the reported figures. However, several questions remain before the experimental results can be independently verified.
 
-- Token calculations use rounded values taken from the published paper.
-- Original transcript-level usage has not been independently checked.
-- The all-Opus cost is calculated as a pricing counterfactual rather than from a separate measured token volume.
-- The quality comparison has been examined using the paper's reported statistics, but its underlying judgments have not been independently reproduced.
-- The available evidence does not establish how well the cost-quality findings generalize beyond the twelve-topic corpus.
+### 5.1. Original Token Accounting
 
-### Reproducibility Status
+**Research question:** Can the published token distribution be reproduced directly from the original agent transcripts?
 
-**Partially reproduced:** Published token proportions and rate-card cost calculations.
+**Proposed approach:**
+- Obtain the original transcripts and `citation_fidelity/price_tiered.py`.
+- Independently extract input, output, cache-creation, and cache-read tokens.
+- Verify that streaming usage updates are correctly deduplicated.
+- Compare the reconstructed counts with the published totals.
 
-**Reviewed but not independently reproduced:** Quality comparisons and statistical equivalence findings.
+**Expected contribution:** Establish whether the reported 83.8% research-token share can be reproduced from the underlying data rather than rounded published figures.
 
-**Requires original experimental artifacts:** Transcript parsing, full token accounting, per-topic scoring, and end-to-end experimental validation.
+### 5.2. Measured vs. Counterfactual Cost
 
-## 5. Questions for Further Investigation
+**Research question:** How would the estimated savings change if actual token usage from the fresh all-Opus runs were used?
 
-- Can the published token totals be reconstructed directly from the original transcripts?
-- How much do the results change when using unrounded token counts?
-- Would measured all-Opus token usage change the estimated savings?
-- How stable is the quality comparison across repeated runs?
-- Would a different judging model produce similar results?
+**Proposed approach:**
+- Reconstruct the token usage of the fresh all-Opus runs described in Section 6.
+- Calculate their costs using the same historical pricing assumptions.
+- Compare measured configuration costs with the published rate-card counterfactual.
+
+**Expected contribution:** Distinguish savings attributable purely to model pricing from savings also influenced by differences in token consumption.
+
+### 5.3. Quality Comparison and Statistical Reliability
+
+**Research question:** How robust is the reported quality equivalence between the tiered and all-Opus configurations?
+
+**Proposed approach:**
+- Obtain the original per-topic scores and judging artifacts.
+- Recalculate the reported paired quality differences and confidence interval.
+- Reproduce the equivalence tests using the reported margins.
+- Investigate how the conclusions change under alternative equivalence margins and when influential topics are examined separately.
+
+**Expected contribution:** Clarify how strongly the available evidence supports the quality-equivalence claim and identify which conclusions depend on statistical assumptions.
+
+### 5.4. Repeated Runs and Generalizability
+
+**Research question:** How much do token consumption, cost savings, and report quality vary between repeated executions?
+
+**Proposed approach:**
+- Repeat selected experiments using fixed prompts, model configurations, and evaluation criteria.
+- Measure variability in token usage, estimated cost, and quality scores.
+- Compare the results across different research topics.
+
+**Expected contribution:** Determine whether the reported cost-quality relationship remains stable beyond a single execution per configuration.
+
+### Recommended Immediate Priority
+
+The most practical next step is to obtain the original agent transcripts and pricing script and complete the token-accounting reproduction.
+
+This builds directly on the existing `check_costs.py` implementation without requiring an entirely new experimental pipeline.
+
+The quality-analysis and repeated-run investigations can then be considered in collaboration with the research team, depending on available artifacts, computational resources, and publication priorities.
+
+**Overall status:** The published cost arithmetic has been partially reproduced, the quality claims have been critically reviewed, and the remaining requirements for full verification have been identified.
