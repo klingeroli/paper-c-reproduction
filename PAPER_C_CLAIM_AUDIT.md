@@ -76,6 +76,8 @@ The paper also reports a 95% confidence interval of approximately [-2.16, +2.89]
 
 Using two one-sided equivalence tests, the authors report equivalence within a 3-point margin, but not within a 2-point margin.
 
+The confidence interval and equivalence tests address different statistical questions. A non-significant difference alone would not demonstrate equivalence; the equivalence conclusion also depends on the chosen margin.
+
 Importantly, the paper acknowledges that the 3-point margin was chosen after examining the results. This makes the equivalence claim exploratory rather than a fully pre-specified test.
 
 ### Limitations
@@ -111,6 +113,8 @@ A complete reproduction would require access to:
 3. **Original experimental reports:** The generated reports from both the tiered and all-Opus configurations, including topic identifiers and relevant execution settings.
 
 4. **Judging and verification artifacts:** Per-topic quality scores, citation-verification logs, and the scripts used to calculate quality differences and equivalence statistics.
+   
+5. **Experimental configuration details:** Model versions, prompts, routing settings, execution dates, and other parameters required to reproduce the comparisons.
 
 ## 5. Questions for Further Investigation and Recommended Next Steps
 
